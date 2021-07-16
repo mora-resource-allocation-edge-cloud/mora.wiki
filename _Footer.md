@@ -44,7 +44,18 @@ will consider that cloudURL has the default value: https://cloud-vms-1.particles
    
         In the body, select RAW, Json and add the content:  {"name": "my video", "author": "test"}
 
-From the answer keep the value of the key _id. This value is needed in order upload the video file ($content_id). 
+You will receive an answer of the following type
+```
+  {
+  "name" : "my 3rd video",
+  "author" : "test",
+  "_id" : "60f18bb5d6fb841642769bd4",
+  "status" : "WaitingUpload",
+  "user" : "60e5706e3c0a59344cca1e78"
+   }
+```
+
+From the answer, note the value of `_id`, which is the identifier of the content and that we will call `$content_id` in what follows. This value is needed in order upload the video file (`$content_id`). 
 
 3. finally, we can upload the video file. To this aim, follow the instructions above.
    
