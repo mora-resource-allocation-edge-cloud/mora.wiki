@@ -311,7 +311,9 @@ For the Golang micro-service it will also generate the swagger documentation and
 
 ## Load Generator
 
-The load generator is available at /load-generator.
+#### Metric collector
+!!! Explain here
+
 
 Its  are `loadgen-chrome.Dockerfile` (for development - you can ignore it) and  `loadgen-chrome.prod.Dockerfile` (for actual use).
 
@@ -331,6 +333,9 @@ var (
 	MaxExposedPorts 	= getEnvInt64("MAX_EXPOSED_PORTS", 1000)
 )
 ```
+
+Replace the url of `ServiceURL` using the domain name of the Cloud node or Edge node (depending on whether you want the load generator to download the videos directly from the Cloud or passing through the edge). These urls can be found in the configuration file `deployment/variants/values.cloud.yaml`
+
 
 The load generator consumes from a queue taks to play the videos with the Go chrome driver. It also can be set to expose
 a subset of the generated tasks over the chrome remote debug protocol: just set the MaxExposedPorts to a value greater than 0.
