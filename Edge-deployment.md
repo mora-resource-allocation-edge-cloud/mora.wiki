@@ -1,0 +1,1 @@
+After you deploy the cloud version in some node, you can also deploy the edge version in some other node.
