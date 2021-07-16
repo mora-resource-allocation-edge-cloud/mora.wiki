@@ -313,10 +313,9 @@ For the Golang micro-service it will also generate the swagger documentation and
 
 The load generator is available at /load-generator.
 
-Its Dockerfiles are dev.Dockerfile (for development) and Dockerfile (for actual use).
+Its  are `loadgen-chrome.Dockerfile` (for development - you can ignore it) and  `loadgen-chrome.prod.Dockerfile` (for actual use).
 
-The code is written in Go and its configuration can be provided as environment variables. Look at the following snippet and
-define your dotenv file with the variables you need to change.
+The code is written in Go and its configuration can be provided as environment variables written in the file `load-generator/conf/env.go`. Here is an example of such a file
 
 ```go
 var (
@@ -345,8 +344,8 @@ a subset of the generated tasks over the chrome remote debug protocol: just set 
 
 Two dockerfile are available:
 
-- loadgen-chrome.Dockerfile for development purpose; you will need to mount the code as a volume if you use this container Dockerfile;
-- loadgen-chrome.prod.Dockerfile is a multi-stage Docker image with the minimum requirements to run the load generator using low resources.
+- `loadgen-chrome.Dockerfile` for development purpose - you can ignore it; you will need to mount the code as a volume if you use this container Dockerfile;
+- `loadgen-chrome.prod.Dockerfile` is a multi-stage Docker image with the minimum requirements to run the load generator using low resources.
 
 Example of commands to build the dev load generator:
 
