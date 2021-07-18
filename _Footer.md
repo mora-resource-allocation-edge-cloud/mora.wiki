@@ -1,14 +1,28 @@
-# Clone
-git clone --recursive git@github.com:mora-resource-allocation-edge-cloud/mora.git
+# How to clone the project?
+
+```bash
+   git clone --recursive git@github.com:mora-resource-allocation-edge-cloud/mora.git
+```
 
 # Micro-services/Repositories
 
-- dash.js ==> client: it is a form from https://github.com/Dash-Industry-Forum/dash.js
-- deployment/ => helm template to deploy the video service with some of the NFV docker containers
-- load-generator => go load generator to test the video-service edge cloud system
-- metrics-collector ==> the dash.js client used by the load generator will push on the apis of this micro-service information about metrics collected by looking the video
-- videomanagement ==> video management micro-service
-- videprocessing ==> micro-service to encode raw videos
+- dash.js/
+ ==> A dash.js client: it is a form from https://github.com/Dash-Industry-Forum/dash.js
+
+- load-generator/ 
+==> A load generator written in go to test the video-service edge cloud system
+
+- metrics-collector/ 
+==> the dash.js client used by the load generator will push on the apis of this micro-service information about metrics collected by looking the video
+
+- deployment/
+ ==> helm template to deploy the video service with some of the NFV docker containers 
+
+- videomanagement/
+==> video management micro-service
+
+- videprocessing/ 
+==> micro-service to encode raw videos
 
 
 # The (fake) video service provider
@@ -23,88 +37,13 @@ The video service provider consists of a MVC-based architecture with:
 1. Kafka as a  message broker to make communication between the vms and the vps
 
 
-!!!!!!!! WRITE HERE HOW TO DEPLOY THE CLOUD AND TO SET UP THE CLIENT IN ORDER TO REACH THE CLOUD
-
-## Add a video in the repository
-Use a software like GetIt, or Postman (Instructions are adapted to GetIt )
-
-will consider that cloudURL has the default value: https://cloud-vms-1.particles.dieei.unict.it
-1. First, we will add a user "test":
-   
-        launch a POST request for http://cloud-vms-1.master.particles.dieei.unict.it/vms/register
-   
-        In the body, select RAW, JSON and add the content: {"username":"test", "password":"test123"}.
-
-
-2. Now, let's add a video. First we add the meta information (name and author). To this aim, follow the instructions above. 
-   
-        launch a POST request for http://test:test123@cloud-vms-1.master.particles.dieei.unict.it/vms/videos 
-   
-    where test is the username and test123 is the password corresponding. 
-   
-        In the body, select RAW, Json and add the content:  {"name": "my video", "author": "test"}
-
-You will receive an answer of the following type
-```
-  {
-  "name" : "my 3rd video",
-  "author" : "test",
-  "_id" : "60f18bb5d6fb841642769bd4",
-  "status" : "WaitingUpload",
-  "user" : "60e5706e3c0a59344cca1e78"
-   }
-```
-
-From the answer, note the value of `_id`, which is the identifier of the content and that we will call `$content_id` in what follows. This value is needed in order upload the video file (`$content_id`). 
-
-3. finally, we can upload the video file. To this aim, follow the instructions above.
-   
-        launch a POST request for http://test:test123@cloud-vms-1.master.particles.dieei.unict.it/vms/videos/$content_id
-
-where $content_id is defined in the previous point.  
-
-        In the body select Form Data, Add Key Value Pair and add the following: Key=file and instead of text clique on data and choose your video
-
-## Retrieve a video 
-In order to download a video
-
-    launch a Get request for http://test:test123@cloud-vms-1.master.particles.dieei.unict.it/vms/videos/$content_id
-
-
-## Variants and options
-
-As in \[TODO put ref\], the video service provider can be configured to run as the Whole (to run as a Cloud service) 
-or in part (i.e. onto the Edge) to guarantee offloading of computation and network loads.... TODO: Continue me.
-
-The deployment of the system is implemented for Kubernetes and OpenShift by exploiting helm v3.
-
-Three value files are available at the current time:
-
-1. Cloud variant
-1. (Edge) Cache variant: it will just run the api gateway, the vms and the mongodb. When a video is asked to the this service, it will
- check if the video is locally available. If yes, it will reply to the user; otherwise it will redirect the user to the cloud and will
- download the video from the cloud for next requests. The maximum number of available video at the edge can be set by limiting 
- a mongo capped collection
-1. (Offline) encoding variant: it will also run Kafka and the vps in order to allow the edge video service to retrieve the raw video when needed (as above)
-    and encoding it. Also in this case, the first time a video is downloaded from the Cloud, the user will also reach the cloud to play the video. When the 
-    encoding of the video in the edge is completed, the users will play that video directly from the edge without generating any traffic to the cloud: the capped collection is set as above to retain a maximum number of videos leveraging the LRU policy to clean the 'cache'.
-
-aa: Where can the Cloud variant be deployed? In the cloud VM or edge VM or both?
-aa: Where can the Cache variant be deployed? In the edge node only, right?
-aa: Where can the Encoding variant be deployed? In the edge node only, right?
-aa: Please, write per each variant where we think they should be deployed.
-
-
-## Management of requests between the cloud and the edge
-
-In order to allow users to reach the Cloud or the Edge transparently (i.e., without giving him any knowledge of the actual uris to use), a
-principle similar to the one offered by the Netflix OpenConnect appliances is used. A Load balancer at the Edge is able to redirect the users
-to the internal (at the edge) micro-service or the Cloud service by setting parameters as the maximum number of concurrent users that can be served by the Edge.
 
 
 ## Set up and first run (simple Cloud only variant)
 We will now explain how to set up a simple distributed video service, as in the figure [@zazim13]
 We will have a virtual machine (VM) hosting a Kubernates cluster with the Cloud variant inside. The client will be a separated machine, i.e., your laptop.
+
+
 
 ### Deployment
 
@@ -114,17 +53,12 @@ You can deploy the applications with different Kubernates falvors. The easiest o
 #### Deployment with minikube
 
 Requirement:
--Docker 
-
 -Minikube
 
 -kubectl
 
 -helm
 
--One Virtual Machine (VM) to host the cloud cluster
-
--The client: Another VM or your own pc  
 
 In the cloud Virtual Machine (VM)
 Clone the project first see section Clone. 
@@ -240,6 +174,87 @@ Expected answer:
 </body>
 </html>
 ```
+
+
+!!!!!!!! WRITE HERE HOW TO DEPLOY THE CLOUD AND TO SET UP THE CLIENT IN ORDER TO REACH THE CLOUD
+
+## Add a video in the repository
+Use a software like GetIt, or Postman (Instructions are adapted to GetIt )
+
+will consider that cloudURL has the default value: https://cloud-vms-1.particles.dieei.unict.it
+1. First, we will add a user "test":
+   
+        launch a POST request for http://cloud-vms-1.master.particles.dieei.unict.it/vms/register
+   
+        In the body, select RAW, JSON and add the content: {"username":"test", "password":"test123"}.
+
+
+2. Now, let's add a video. First we add the meta information (name and author). To this aim, follow the instructions above. 
+   
+        launch a POST request for http://test:test123@cloud-vms-1.master.particles.dieei.unict.it/vms/videos 
+   
+    where test is the username and test123 is the password corresponding. 
+   
+        In the body, select RAW, Json and add the content:  {"name": "my video", "author": "test"}
+
+You will receive an answer of the following type
+```
+  {
+  "name" : "my 3rd video",
+  "author" : "test",
+  "_id" : "60f18bb5d6fb841642769bd4",
+  "status" : "WaitingUpload",
+  "user" : "60e5706e3c0a59344cca1e78"
+   }
+```
+
+From the answer, note the value of `_id`, which is the identifier of the content and that we will call `$content_id` in what follows. This value is needed in order upload the video file (`$content_id`). 
+
+3. finally, we can upload the video file. To this aim, follow the instructions above.
+   
+        launch a POST request for http://test:test123@cloud-vms-1.master.particles.dieei.unict.it/vms/videos/$content_id
+
+where $content_id is defined in the previous point.  
+
+        In the body select Form Data, Add Key Value Pair and add the following: Key=file and instead of text clique on data and choose your video
+
+## Retrieve a video 
+In order to download a video
+
+    launch a Get request for http://test:test123@cloud-vms-1.master.particles.dieei.unict.it/vms/videos/$content_id
+
+
+## Variants and options
+
+As in \[TODO put ref\], the video service provider can be configured to run as the Whole (to run as a Cloud service) 
+or in part (i.e. onto the Edge) to guarantee offloading of computation and network loads.... TODO: Continue me.
+
+The deployment of the system is implemented for Kubernetes and OpenShift by exploiting helm v3.
+
+Three value files are available at the current time:
+
+1. Cloud variant
+1. (Edge) Cache variant: it will just run the api gateway, the vms and the mongodb. When a video is asked to the this service, it will
+ check if the video is locally available. If yes, it will reply to the user; otherwise it will redirect the user to the cloud and will
+ download the video from the cloud for next requests. The maximum number of available video at the edge can be set by limiting 
+ a mongo capped collection
+1. (Offline) encoding variant: it will also run Kafka and the vps in order to allow the edge video service to retrieve the raw video when needed (as above)
+    and encoding it. Also in this case, the first time a video is downloaded from the Cloud, the user will also reach the cloud to play the video. When the 
+    encoding of the video in the edge is completed, the users will play that video directly from the edge without generating any traffic to the cloud: the capped collection is set as above to retain a maximum number of videos leveraging the LRU policy to clean the 'cache'.
+
+aa: Where can the Cloud variant be deployed? In the cloud VM or edge VM or both?
+aa: Where can the Cache variant be deployed? In the edge node only, right?
+aa: Where can the Encoding variant be deployed? In the edge node only, right?
+aa: Please, write per each variant where we think they should be deployed.
+
+
+## Management of requests between the cloud and the edge
+
+In order to allow users to reach the Cloud or the Edge transparently (i.e., without giving him any knowledge of the actual uris to use), a
+principle similar to the one offered by the Netflix OpenConnect appliances is used. A Load balancer at the Edge is able to redirect the users
+to the internal (at the edge) micro-service or the Cloud service by setting parameters as the maximum number of concurrent users that can be served by the Edge.
+
+
 
 
 ## Set up run ( Edge clusters)
