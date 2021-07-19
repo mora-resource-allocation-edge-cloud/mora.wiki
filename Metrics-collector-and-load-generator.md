@@ -1,4 +1,9 @@
-In order to test your video service application you can use this load generator coupled with a metric collector 
+In order to test your video service application you can use this load generator coupled with a metric collector.
+
+
+The load generator is a go application that will ask periodically to a dash.js client to read a video. By default the time between 2 requests follows an exponential law.  
+The dash.js client will read the video and use an API to post these metrics in a database. 
+[TODO illustration]
 
 
 # Docker environments
@@ -37,11 +42,7 @@ For the Golang micro-service it will also generate the swagger documentation and
 
 ## Load Generator
 
-#### Metric collector
-!!! Explain here
 
-
-Its  are `loadgen-chrome.Dockerfile` (for development - you can ignore it) and  `loadgen-chrome.prod.Dockerfile` (for actual use).
 
 The code is written in Go and its configuration can be provided as environment variables written in the file `load-generator/conf/env.go`. Here is an example of such a file
 
@@ -56,19 +57,17 @@ var (
 	ClientUrl 			= getEnvString("CLIENT_URL",
 		"http://video-metrics-collector.zion.alessandrodistefano.eu:8880/samples/dash-if-reference-player-api-metrics-push/index.html")
 	MaxExecutionTime     = getEnvInt64("MAX_TIME_PER_REQUEST", 900)
-	MaxExposedPorts 	= getEnvInt64("MAX_EXPOSED_PORTS", 1000)
+	MaxExposedPorts 	= getEnvInt64("MAX_EXPOSED_PORTS", 128)
 )
 ```
 
-Replace the url of `ServiceURL` using the domain name of the Cloud node or Edge node (depending on whether you want the load generator to download the videos directly from the Cloud or passing through the edge). These urls can be found in the configuration file `deployment/variants/values.cloud.yaml`
 
-
-The load generator consumes from a queue taks to play the videos with the Go chrome driver. It also can be set to expose
+The load generator consumes from a queue task to play the videos with a Go chrome driver. It also can be set to expose
 a subset of the generated tasks over the chrome remote debug protocol: just set the MaxExposedPorts to a value greater than 0.
 
-- The ClientUrl variable is set as the url on which the video client is available;
-- The ServiceUrl is set as the url on which the video server reply;
-- The PostMetricsEndPoint is set to the url of the metrics server;
+- Replace the url of `ServiceURL` using the domain name of the Cloud entrypoint or Edge entrypoint (depending on whether you want the load generator to download the videos directly from the Cloud or passing through the edge). These urls (cloudURL or edgeURL) can be found in the configuration file `deployment/variants/values.cloud.yaml`
+- The ClientUrl variable is set as the url on which the video client is available. If the metrics collector and the load generator are deployed locally ==>  http://localhost:8880/samples/dash-if-reference-player-api-metrics-push/index.html
+- The PostMetricsEndPoint is set to the url of the metrics server. If the metrics collector and the load generator are deployed locally ==> http://localhost:8080/v1/video-reproduction
 - The other values tune the simulation.
 
 ### Building and running the Load Generator
