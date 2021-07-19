@@ -299,4 +299,4 @@ aa: Where can the Cache variant be deployed? In the edge node only, right?
 aa: Where can the Encoding variant be deployed? In the edge node only, right?
 aa: Please, write per each variant where we think they should be deployed.
  
-In next page we will show you how to run the edge cluster 
+In [https://github.com/mora-resource-allocation-edge-cloud/mora/wiki/Edge-deployment](next page) we will show you how to run the edge cluster 
