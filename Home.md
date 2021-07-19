@@ -9,7 +9,7 @@ Welcome to the mora wiki!
     <li><a href="#micro-servicesrepositories">Micro-services/Repositories</a></li>
     <li><a href="#the-fake-video-service-provider">The (fake) video service provider</a>
         <ul>
-            <li><a href="#set-up-andf-irst-run-(simple-Cloud-only-variant)">Set up and first run (simple Cloud only variant)</a>
+            <li><a href="#set-up-and-first-run-simple-Cloud-only-variant">Set up and first run (simple Cloud only variant)</a>
                 <ul>
                     <li><a href="#Deployment">Deployment</a>
                         <ul>
@@ -30,8 +30,8 @@ Welcome to the mora wiki!
                     <li><a href="#VM-accessibility-from-the-client">VM accessibility from the client</a></li>
                 </ul>
             <li><a href="# Add-a-video-in-the-repository">Add a video in the repository</a></li>
-            <li><a href="# Retrieve-a-video ">Retrieve a video </a></li>
-            <li><a href="# Variants-and-options ">Variants and options</a></li>  
+            <li><a href="# Retrieve-a-video">Retrieve a video </a></li>
+            <li><a href="# Variants-and-options">Variants and options</a></li>  
       </ul>
    </li>
   </ol>
