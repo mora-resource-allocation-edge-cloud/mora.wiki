@@ -276,7 +276,8 @@ In order to download a video
     launch a Get request for http://test:test123@cloud-vms-1.master.particles.dieei.unict.it/vms/videos/$content_id
 
 
-
+########### illustration-Cloud only 
+![illustration - Cloud only](https://github.com/mora-resource-allocation-edge-cloud/mora/blob/minikubebranch/illustrations/Cloud%20only.PNG)
 
 ## Variants and options
 
