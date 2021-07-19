@@ -29,7 +29,7 @@ Welcome to the mora wiki!
                     </li>
                     <li><a href="#VM-accessibility-from-the-client">VM accessibility from the client</a></li>
                 </ul>
-            <li><a href="# Add-a-video-in-the-repository">Add a video in the repository</a></li>
+            <li><a href="# add-a-video-in-the-repository">Add a video in the repository</a></li>
             <li><a href="# Retrieve-a-video">Retrieve a video </a></li>
             <li><a href="# Variants-and-options">Variants and options</a></li>  
       </ul>
