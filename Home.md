@@ -6,8 +6,8 @@ Welcome to the mora wiki!
   <summary>Table of Contents</summary>
   <ol>
     <li><a href="#how-to-clone-the-project">How to clone the project</a></li>
-    <li><a href="#Micro-services/Repositories">Micro-services/Repositories</a></li>
-    <li><a href="#the-(fake)-video-service-provider">The (fake) video service provider</a>
+    <li><a href="#micro-servicesrepositories">Micro-services/Repositories</a></li>
+    <li><a href="#the-fake-video-service-provider">The (fake) video service provider</a>
         <ul>
             <li><a href="#set-up-andf-irst-run-(simple-Cloud-only-variant)">Set up and first run (simple Cloud only variant)</a>
                 <ul>
