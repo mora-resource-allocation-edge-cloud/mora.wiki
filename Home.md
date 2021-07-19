@@ -104,12 +104,8 @@ You can deploy the applications with different Kubernates falvors. The easiest o
 
 #### Deployment with minikube
 
-Requirement:
--Minikube
 
--kubectl
-
--helm
+Req:
 
 
 In the cloud Virtual Machine (VM)
@@ -302,4 +298,5 @@ aa: Where can the Cloud variant be deployed? In the cloud VM or edge VM or both?
 aa: Where can the Cache variant be deployed? In the edge node only, right?
 aa: Where can the Encoding variant be deployed? In the edge node only, right?
 aa: Please, write per each variant where we think they should be deployed.
-
+ 
+In next page we will show you how to run the edge cluster 
