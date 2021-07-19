@@ -7,17 +7,17 @@ Welcome to the mora wiki!
   <ol>
     <li><a href="#how-to-clone-the-project">How to clone the project</a></li>
     <li><a href="#Micro-services/Repositories">Micro-services/Repositories</a></li>
-    <li><a href="#The (fake) video service provider">The (fake) video service provider</a>
+    <li><a href="#the-(fake)-video-service-provider">The (fake) video service provider</a>
         <ul>
-            <li><a href="#Set up and first run (simple Cloud only variant)">Set up and first run (simple Cloud only variant)</a>
+            <li><a href="#set-up-andf-irst-run-(simple-Cloud-only-variant)">Set up and first run (simple Cloud only variant)</a>
                 <ul>
                     <li><a href="#Deployment">Deployment</a>
                         <ul>
-                            <li><a href="#Deployment with minikube">Deployment with minikube</a></li>
-                            <li><a href="#Without Minikube">Without Minikube</a>
+                            <li><a href="#Deployment-with-minikube">Deployment with minikube</a></li>
+                            <li><a href="#Without-Minikube">Without Minikube</a>
                                 <ul>
-                                    <li><a href="#Building without minikube">Building without minikube</a></li>
-                                    <li><a href="#Deployment with helm without minikube">Deployment with helm without minikube</a>
+                                    <li><a href="#Building-without-minikube">Building without minikube</a></li>
+                                    <li><a href="#Deployment-with-helm-without-minikube">Deployment with helm without minikube</a>
                                         <ul>
                                             <li><a href="#isOpenShift">isOpenShif</a></li>
                                             <li><a href="#Installation">Installation</a></li>
@@ -27,11 +27,11 @@ Welcome to the mora wiki!
                             </li>         
                         </ul>
                     </li>
-                    <li><a href="#VM accessibility from the client">VM accessibility from the client</a></li>
+                    <li><a href="#VM-accessibility-from-the-client">VM accessibility from the client</a></li>
                 </ul>
-            <li><a href="# Add a video in the repository">Add a video in the repository</a></li>
-            <li><a href="# Retrieve a video ">Retrieve a video </a></li>
-            <li><a href="# Variants and options ">Variants and options</a></li>  
+            <li><a href="# Add-a-video-in-the-repository">Add a video in the repository</a></li>
+            <li><a href="# Retrieve-a-video ">Retrieve a video </a></li>
+            <li><a href="# Variants-and-options ">Variants and options</a></li>  
       </ul>
    </li>
   </ol>
