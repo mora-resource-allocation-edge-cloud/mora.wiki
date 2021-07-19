@@ -92,7 +92,7 @@ The video service provider consists of a MVC-based architecture with:
 
 
 ## Set up and first run (simple Cloud only variant)
-We will now explain how to set up a simple distributed video service, as in the figure [@zazim13]
+We will now explain how to set up a simple distributed video service, [like in this illustration](#illustration-cloud-only).
 We will have a virtual machine (VM) hosting a Kubernates cluster with the Cloud variant inside. The client will be a separated machine, i.e., your laptop.
 
 
