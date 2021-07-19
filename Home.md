@@ -43,6 +43,18 @@ Welcome to the mora wiki!
 ```bash
    git clone --recursive git@github.com:mora-resource-allocation-edge-cloud/mora.git
 ```
+For now two branches are available in this repository (minikubebranch and development). The most up-to-date is minikubebranch. We suggest you to switch to this branch. 
+To do so you can use this command from the directory of the project(mora/).
+
+```bash
+   git checkout minikubebranch 
+```
+In order to show on which branch you are, you can use this command.
+
+```bash
+   git branch
+```
+
 
 # Micro-services/Repositories
 
@@ -262,6 +274,8 @@ where $content_id is defined in the previous point.
 In order to download a video
 
     launch a Get request for http://test:test123@cloud-vms-1.master.particles.dieei.unict.it/vms/videos/$content_id
+
+
 
 
 ## Variants and options
