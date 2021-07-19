@@ -5,7 +5,7 @@ Welcome to the mora wiki!
 <details open="open">
   <summary>Table of Contents</summary>
   <ol>
-    <li><a href="#How to clone the project?">How to clone the project</a></li>
+    <li><a href="# How to clone the project?">How to clone the project</a></li>
     <li><a href="#Micro-services/Repositories">Micro-services/Repositories</a></li>
     <li><a href="#The (fake) video service provider">The (fake) video service provider</a>
         <ul>
