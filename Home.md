@@ -49,7 +49,7 @@ To do so you can use this command from the directory of the project(mora/).
 ```bash
    git checkout minikubebranch 
 ```
-In order to show on which branch you are, you can use this command.
+To be sure about the current branch you can use this command. 
 
 ```bash
    git branch
