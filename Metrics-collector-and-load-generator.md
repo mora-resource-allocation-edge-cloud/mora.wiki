@@ -1,1 +1,1 @@
-a
+In order to test your video service application you can use this load generator coupled with a metric collector 
