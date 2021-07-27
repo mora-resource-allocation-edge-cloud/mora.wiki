@@ -3,7 +3,7 @@ When you send a GET request from the client via postman, you get an error `getad
 
 This is a DNS resolution problem. Follow the instructions on [this section.](https://github.com/mora-resource-allocation-edge-cloud/mora/wiki/1.Home#vm-accessibility-from-the-client) adding the correct IP address corresponding to the host name.
 
-#### Check the connectivity from the client
+#### Find the hostnames
 Be sure you know the correct host name of the cloud node. If someone else deployed the cloud node, ask to him. If you deployed the cloud node yourself, go to the shell of the Cloud node, and run
     `kubectl get ingress`
 In the results, the host name is under `expose-proxy`.
@@ -11,6 +11,8 @@ In the results, the host name is under `expose-proxy`.
 In a similar way, you can get the hostname of your edge node: go to the shell of the Edge node, and run
     `kubectl get ingress`
 In the results, the host name is under `expose-lb`.
+
+#### Check the connectivity from the client
 
 Check the connectivity between the client and with the cloud, sending a GET request to `http://<cloud_host_name>/` via Postman. You should receive a reply (it can be 404 Page not found, no worries). 
 If you do not get any answer, be sure you [follow this steps](https://github.com/mora-resource-allocation-edge-cloud/mora/wiki/1.Home#vm-accessibility-from-the-client).
