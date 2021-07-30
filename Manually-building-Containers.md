@@ -1,4 +1,4 @@
-In the simplest case, the needed container images will be downloaded from Docker Hub automatically (when you make helm install, during the deployment phase, do you do not need to do anything explicitly). 
+In the simplest case, the needed container images will be downloaded from Docker Hub automatically (when you make helm install, during the deployment phase, so you do not need to do anything explicitly). 
 
 In case you need to build manually (for instance, you changed the code of the containers), please adapt and run the following commands (from the command line)
 ```bash
